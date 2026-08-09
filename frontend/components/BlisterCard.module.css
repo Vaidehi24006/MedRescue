@@ -1,0 +1,115 @@
+.blister {
+  background: var(--paper-raised);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.foil {
+  position: relative;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  background-image: radial-gradient(circle at 16px 50%, rgba(255,255,255,0.55) 0 5px, transparent 6px);
+  background-size: 32px 100%;
+  background-repeat: repeat-x;
+}
+.foilSafe { background-color: var(--safe); }
+.foilAmber { background-color: var(--amber); }
+.foilDanger { background-color: var(--danger); }
+
+.foilLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.foilDays {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.22);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.name {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.address {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brand-dark);
+  background: var(--brand-tint);
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.claimBtn {
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.claimBtn:hover { background: var(--brand-dark); }
+.claimBtn:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}

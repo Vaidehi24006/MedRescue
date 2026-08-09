@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---- MedRescue design tokens ---- */
+  --paper: #F5F6F1;
+  --paper-raised: #FFFFFF;
+  --ink: #16302B;
+  --ink-soft: #4A5D58;
+  --brand: #0E5C51;
+  --brand-dark: #0A4740;
+  --brand-tint: #E4EFEC;
+  --amber: #C97A22;
+  --amber-tint: #FBEBD7;
+  --danger: #B23A2E;
+  --danger-tint: #F8E3DF;
+  --safe: #2F8F5B;
+  --safe-tint: #E2F1E8;
+  --line: #DCDFD6;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-card: 0 1px 2px rgba(22, 48, 43, 0.06), 0 8px 24px rgba(22, 48, 43, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--brand-dark); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+.btn-block { width: 100%; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand);
+  outline: none;
+}
+
+.card {
+  background: var(--paper-raised);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line);
+}
+
+/* Auth / login page */
+.auth-container {
+  max-width: 540px;
+  margin: 72px auto;
+  padding: 24px;
+}
+.auth-title {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.auth-sub {
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+.auth-card {
+  padding: 28px;
+  display: block;
+}
+
+/* Make form inputs larger and clearer on auth pages */
+.auth-card .field input,
+.auth-card .field select,
+.auth-card .field textarea {
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .auth-container { margin: 36px 16px; padding: 18px; }
+  .auth-title { font-size: 26px; }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-safe { background: var(--safe-tint); color: var(--safe); }
+.badge-amber { background: var(--amber-tint); color: var(--amber); }
+.badge-danger { background: var(--danger-tint); color: var(--danger); }
+.badge-neutral { background: var(--brand-tint); color: var(--brand-dark); }
+
+/* Responsive helpers to avoid horizontal overflow */
+header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: auto !important;
+}
+
+/* Make the main container fluid on small screens */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 12px; }
+  header .container { padding: 8px 0; }
+  .btn { padding: 10px 14px; }
+  .display { font-size: 20px; }
+}
+
+/* Ensure media and large elements scale down */
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* Prevent long words or monospace badges from causing overflow */
+.badge { white-space: nowrap; }
+.mono, code { word-break: break-word; }
+
+/* Small utility to avoid accidental horizontal scroll from very long content */
+html, body { overflow-x: hidden; }
+
+/* Mobile hamburger styles */
+.mobile-hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  padding: 6px 8px;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 68px;
+  right: 12px;
+  z-index: 1200;
+  width: calc(100% - 24px);
+  max-width: 360px;
+}
+.mobile-menu-inner { padding: 16px; }
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  border: none;
+  z-index: 1100;
+}
+
+@media (max-width: 640px) {
+  .mobile-hamburger { display: inline-flex; }
+  header .container > a { flex: 1 1 auto; }
+  header .container { align-items: center; }
+}
